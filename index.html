@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revisão Interativa em Sala — Prof. Jhony Nascimento</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================================================================== -->
+  <!-- TELA 1: SELETOR DE AULAS                                              -->
+  <!-- ===================================================================== -->
+  <div id="view-home" class="view">
+    <header class="home-header">
+      <div class="container home-header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20" opacity="0.25"/>
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+              <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-kicker" id="home-professor">Prof. Jhony Nascimento</span>
+            <h1 class="brand-title" id="home-title">Revisão Interativa em Sala</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost btn-icon-text" id="btn-home-theme" title="Alternar modo Claro / Escuro">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label">Escuro</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-icon-text" id="btn-home-fullscreen" title="Tela Cheia (F)">
+            <span aria-hidden="true">⛶</span>
+            <span>Tela cheia</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container home-main">
+      <section class="home-hero">
+        <div class="hero-badge">Modo Projeção em Sala • 100% Offline</div>
+        <h2>Escolha a aula para conduzir a revisão com a turma</h2>
+        <p id="home-subtitle">
+          Questões comentadas, eliminação de alternativas descartadas, revelação passo a passo e resumo final dos pontos de reforço antes da prova.
+        </p>
+      </section>
+
+      <section class="lessons-section" aria-label="Aulas disponíveis">
+        <div class="section-head">
+          <h3>Aulas disponíveis</h3>
+          <span class="lesson-count-pill" id="lessons-count">1 aula</span>
+        </div>
+        <div id="lessons-grid" class="lessons-grid"></div>
+      </section>
+
+      <footer class="home-footer">
+        <div class="footer-note">
+          <strong>Quer adicionar novas aulas depois?</strong>
+          Duplique um arquivo na pasta <code>aulas/</code>, edite as questões e registre no <code>index.html</code> (consulte <code>COMO_ADICIONAR_AULAS.md</code>).
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 2: PROJEÇÃO / REVISÃO EM SALA                                    -->
+  <!-- ===================================================================== -->
+  <div id="view-quiz" class="view hidden">
+    <header class="quiz-topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-back-home" title="Voltar ao menu de aulas">
+          ← Aulas
+        </button>
+        <div class="topbar-divider" aria-hidden="true"></div>
+        <div class="topbar-lesson-info">
+          <span class="topbar-prof" id="quiz-professor">Prof. Jhony Nascimento</span>
+          <div class="topbar-title-row">
+            <strong id="quiz-lesson-title">Psicofarmacologia</strong>
+            <span class="block-pill" id="quiz-block-pill">Bloco 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="counter-pill" id="quiz-counter" aria-live="polite">1 / 18</div>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btn-open-map" title="Mapa de questões e filtro por bloco (M)">
+          ☰ Mapa / Blocos
+        </button>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-timer" title="Cronômetro opcional (T)">
+          ⏱ <span id="timer-btn-text">Cronômetro</span>
+        </button>
+
+        <div class="font-control" role="group" aria-label="Tamanho da fonte">
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-font-dec" title="Diminuir fonte (-)">A−</button>
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-font-inc" title="Aumentar fonte (+)">A+</button>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-xs" id="btn-quiz-theme" title="Alternar Claro / Escuro">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-xs" id="btn-quiz-fullscreen" title="Tela Cheia (F)">
+          ⛶
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-xs" id="btn-open-shortcuts" title="Atalhos de teclado (?)">
+          ?
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de progresso fina -->
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="quiz-progress-fill"></div>
+    </div>
+
+    <!-- Barra opcional do cronômetro -->
+    <div id="timer-bar" class="timer-bar hidden" role="region" aria-label="Cronômetro de discussão">
+      <div class="timer-bar-inner">
+        <span class="timer-label">Tempo para discussão:</span>
+        <div class="timer-display" id="timer-display">01:00</div>
+        <div class="timer-presets">
+          <button type="button" class="btn btn-ghost btn-xs timer-preset" data-seconds="30">30s</button>
+          <button type="button" class="btn btn-ghost btn-xs timer-preset active" data-seconds="60">60s</button>
+          <button type="button" class="btn btn-ghost btn-xs timer-preset" data-seconds="90">90s</button>
+        </div>
+        <div class="timer-actions">
+          <button type="button" class="btn btn-primary btn-xs" id="btn-timer-start">▶ Iniciar</button>
+          <button type="button" class="btn btn-outline btn-xs" id="btn-timer-reset">↺ Zerar</button>
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-timer-close" title="Ocultar cronômetro">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner de filtro ativo (quando filtrando por bloco ou só reforço) -->
+    <div id="filter-banner" class="filter-banner hidden">
+      <span id="filter-banner-text">Exibindo apenas Bloco 1</span>
+      <button type="button" class="btn-link" id="btn-clear-filter">Mostrar todas as questões</button>
+    </div>
+
+    <!-- Área central da questão -->
+    <main class="quiz-stage">
+      <article class="question-card" id="question-card">
+        <div class="question-meta">
+          <div class="meta-left">
+            <span class="badge badge-block" id="q-block-label">Bloco 1 • Sistema Nervoso</span>
+            <span class="badge badge-type" id="q-type-label">Conceitual</span>
+            <span class="badge badge-slide" id="q-slide-ref">Slide 7</span>
+          </div>
+          <div class="meta-right">
+            <button type="button" class="btn-flag" id="btn-flag-reinforce" title="Marcar este tópico para reforçar antes da prova">
+              ⚑ Reforçar na revisão
+            </button>
+          </div>
+        </div>
+
+        <div id="q-statement-wrap" class="statement-wrap">
+          <p class="question-statement" id="q-statement"></p>
+        </div>
+
+        <!-- Dica do Slide (recolhida até o professor ativar) -->
+        <div id="hint-box" class="hint-box hidden" role="note">
+          <div class="hint-head">
+            <span class="hint-icon" aria-hidden="true">💡</span>
+            <strong>Dica do Slide</strong>
+            <span class="hint-ref" id="hint-slide-ref"></span>
+          </div>
+          <p id="hint-text"></p>
+        </div>
+
+        <!-- Feedback rápido após palpite da turma -->
+        <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Alternativas (questões objetivas) -->
+        <div id="options-list" class="options-list" role="list"></div>
+
+        <!-- Área de debate aberto (Bloco 4 - Dinâmica Rápida) -->
+        <div id="open-debate-area" class="open-debate-area hidden">
+          <div class="open-debate-prompt">
+            <span>Debate aberto com a turma — revele os pontos da resposta passo a passo usando <strong>Revelar próximo ponto</strong> ou a tecla <kbd>Espaço</kbd>.</span>
+            <span class="steps-counter-pill" id="open-steps-counter">0 de 3 revelados</span>
+          </div>
+          <div id="open-teacher-eval" class="open-teacher-eval hidden">
+            <span>Como a turma foi neste caso?</span>
+            <div class="eval-buttons">
+              <button type="button" class="btn btn-success-soft btn-sm" id="btn-open-mastered">✓ Turma dominou</button>
+              <button type="button" class="btn btn-warn-soft btn-sm" id="btn-open-reinforce">⚑ Reforçar antes da prova</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicação passo a passo -->
+        <section id="explanation-area" class="explanation-area hidden" aria-label="Gabarito comentado">
+          <div class="explanation-header">
+            <h3 id="explanation-heading">Gabarito comentado</h3>
+            <div class="explanation-header-actions">
+              <span class="steps-progress" id="explanation-steps-progress"></span>
+              <button type="button" class="btn-link hidden" id="btn-show-all-steps">Mostrar todos os pontos</button>
+            </div>
+          </div>
+          <div id="explanation-steps" class="explanation-steps"></div>
+        </section>
+      </article>
+    </main>
+
+    <!-- Barra inferior fixa de controle do professor -->
+    <footer class="quiz-footer">
+      <div class="quiz-footer-inner">
+        <button type="button" class="btn btn-outline" id="btn-prev" title="Questão anterior (←)">
+          ← Anterior
+        </button>
+
+        <div class="footer-center-actions">
+          <button type="button" class="btn btn-outline" id="btn-hint" title="Mostrar/ocultar Dica do Slide (D)">
+            💡 Dica do Slide
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-reveal" title="Revelar gabarito / próximo ponto (Espaço)">
+            Revelar Gabarito
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-question" title="Limpar marcações desta questão">
+            ↺ Limpar
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btn-next" title="Próxima questão (→)">
+          Próxima →
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 3: RESUMO FINAL DA REVISÃO                                       -->
+  <!-- ===================================================================== -->
+  <div id="view-summary" class="view hidden">
+    <header class="home-header">
+      <div class="container home-header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">✓</div>
+          <div>
+            <span class="brand-kicker" id="summary-professor">Prof. Jhony Nascimento</span>
+            <h1 class="brand-title" id="summary-title">Resumo da Revisão</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-summary-back-quiz">← Voltar às questões</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-summary-home">Menu de Aulas</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container summary-main">
+      <section class="summary-kpis" id="summary-kpis"></section>
+
+      <section class="summary-card">
+        <h3>Desempenho da turma por bloco</h3>
+        <div id="summary-blocks" class="summary-blocks"></div>
+      </section>
+
+      <section class="summary-card">
+        <div class="section-head">
+          <h3>Pontos para reforçar antes da prova</h3>
+          <button type="button" class="btn btn-primary btn-sm hidden" id="btn-review-reinforce">
+            Revisar apenas estes pontos no telão →
+          </button>
+        </div>
+        <div id="summary-reinforce-list" class="reinforce-list"></div>
+      </section>
+
+      <div class="summary-actions">
+        <button type="button" class="btn btn-outline" id="btn-restart-lesson">↺ Reiniciar revisão desta aula</button>
+        <button type="button" class="btn btn-primary" id="btn-summary-to-home">Escolher outra aula</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: MAPA DE QUESTÕES E FILTRO POR BLOCO                            -->
+  <!-- ===================================================================== -->
+  <div id="modal-map" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-map-title">
+    <div class="modal-panel modal-panel-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-map-title">Mapa de Questões e Blocos</h3>
+          <p class="modal-sub">Filtre por bloco temático ou clique em qualquer questão para projetar imediatamente.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-xs modal-close" data-close-modal="modal-map" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="map-block-filters" class="map-block-filters"></div>
+        <div class="map-legend">
+          <span><i class="dot dot-ok"></i> Acertou de 1ª / Dominou</span>
+          <span><i class="dot dot-warn"></i> Precisou de tentativas / Reforçar</span>
+          <span><i class="dot dot-seen"></i> Revelada</span>
+          <span><i class="dot dot-pending"></i> Ainda não aberta</span>
+        </div>
+        <div id="map-grid" class="map-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-map-summary">Ver resumo da revisão</button>
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="modal-map">Fechar mapa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: ATALHOS DE TECLADO                                             -->
+  <!-- ===================================================================== -->
+  <div id="modal-shortcuts" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-shortcuts-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-shortcuts-title">Atalhos de Teclado para Projeção</h3>
+          <p class="modal-sub">Controle a revisão rapidamente sem precisar tirar os olhos da turma.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-xs modal-close" data-close-modal="modal-shortcuts" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul class="shortcuts-list">
+          <li><span>Avançar / voltar questão</span><span><kbd>→</kbd> / <kbd>←</kbd></span></li>
+          <li><span>Revelar gabarito ou próximo ponto</span><span><kbd>Espaço</kbd></span></li>
+          <li><span>Testar alternativa A, B, C ou D</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></span></li>
+          <li><span>Riscar / restaurar alternativa descartada</span><span><kbd>Clique direito</kbd> ou <kbd>Shift</kbd>+<kbd>1..4</kbd></span></li>
+          <li><span>Mostrar / ocultar Dica do Slide</span><span><kbd>D</kbd></span></li>
+          <li><span>Abrir / fechar Mapa de Questões</span><span><kbd>M</kbd></span></li>
+          <li><span>Abrir / fechar Cronômetro</span><span><kbd>T</kbd></span></li>
+          <li><span>Aumentar / diminuir tamanho da fonte</span><span><kbd>+</kbd> / <kbd>−</kbd></span></li>
+          <li><span>Ativar / sair da Tela Cheia</span><span><kbd>F</kbd></span></li>
+          <li><span>Abrir esta lista de atalhos</span><span><kbd>?</kbd></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARQUIVOS DE AULAS (adicione novos arquivos aqui para aparecerem no menu) -->
+  <script src="aulas/registro.js"></script>
+  <script src="aulas/psicofarmacologia.js"></script>
+  <script src="aulas/saude-mental.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
